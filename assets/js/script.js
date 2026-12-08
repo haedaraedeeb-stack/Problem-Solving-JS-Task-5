@@ -6,22 +6,14 @@
 // Output: "tpircsavaj"
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+function Reverse(word) {
+    let result = "";
+    for (let i = 0; i < word.length; i++) {
+        result += word[word.length - 1 - i];
+    }
+    return result;
+}
+console.log(Reverse("javascript"))
 
 
 // 2. Palindrome Check
@@ -34,22 +26,17 @@
 // Output: false
 
 
+function Palindrome(word) {
+    for (let i = 0; i < word.length; i++) {
+        if (word[i] !== word[word.length - 1 - i]) {
+            return false;
+        }
+    }
+    return true;
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+console.log(Palindrome("madam"))
+console.log(Palindrome("hello"))
 
 
 // 3. Find the Maximum Number in an Array
@@ -60,22 +47,17 @@
 // Output: 9
 
 
+function maxNumber(arr = []) {
+    let max = arr[0];
+    for (let i = 1; i < arr.length; i++) {
+        if (arr[i] > max) {
+            max = arr[i]
+        }
+    }
+    console.log(max)
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+maxNumber([1, 5, 3, 9, 2])
 
 
 // 4. Factorial Calculation
@@ -86,22 +68,14 @@
 // Output: 120
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+function Factorial(number) {
+    let result = 1;
+    for (let i = number; i >= 1; i--) {
+        result *= i
+    }
+    return result;
+}
+console.log(Factorial(5))
 
 
 // 5. Prime Number Check
@@ -114,21 +88,19 @@
 // Output: false (because it's divisible by 2 and 5)
 
 
+function primeCheck(num) {
+    if (num <= 1) return false
+    for (let i = 2; i < num - 2; i++) {
+        if (num % i === 0) return false
+    }
+    return true
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+console.log(primeCheck(7))
+console.log(primeCheck(10))
+console.log(primeCheck(-1))
+console.log(primeCheck(2))
+console.log(primeCheck(9))
 
 
 
@@ -139,23 +111,39 @@
 // Input: [1, 2, 2, 3, 4, 4, 5]
 // Output: [1, 2, 3, 4, 5]
 
+// function uniqueArr(arr = []) {
+//     let array = []
+//     for (let i = 0; i < arr.length; i++) {
+//         if (arr[i] === arr[i+1]) {
+//             continue;
+//         }
+//         array += arr[i]
+//     }
+//     return array;
+// }
 
+// console.log(uniqueArr([1, 2, 2, 3, 3, 4, 4, 5]))
 
+function uniqueArr(arr = []) {
+    let uniArray = []
+    for (let i = 0; i < arr.length; i++) {
+        let element = arr[i]
+        let exist = false
+        for (let j = 0; j < uniArray.length; j++) {
+            if (uniArray[j] == element) {
+                exist = true
+                break;
+            }
+        }
+        if (!exist) {
+            uniArray[uniArray.length] = element
+        }
+    }
+    return uniArray;
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+console.log(uniqueArr([1, 2, 2, 3, 3, 4, 4, 5]))
+console.log(uniqueArr([1, 2, 1]))
 
 
 // 7. Find the Missing Number in a Sequence
@@ -166,20 +154,24 @@
 // Output: 55
 
 
+function missingNumber(arr) {
+    let expected = 0
+    for (let i = 1; i <= 100; i++) {
+        expected += i
+    }
+    let actual = 0
+    for (let i = 0; i < arr.length; i++) {
+        actual += arr[i]
+    }
+    return expected - actual
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
+console.log(missingNumber
+    ([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25,
+        26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54,
+        56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75,
+        76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95,
+        96, 97, 98, 99, 100]));
 
 
 
@@ -192,22 +184,19 @@
 // Output: "Hello World From Javascript"
 
 
+function capitalizeWords(sentence) {
+    let result = ""
+    for (let i = 0; i < sentence.length; i++) {
+        if (i === 0 || sentence[i - 1] === " ") {
+            result += sentence[i].toUpperCase()
+        } else {
+            result += sentence[i]
+        }
+    }
+    return result
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+console.log(capitalizeWords("welcome to our world"))
 
 
 // 9. Anagram Check
@@ -219,23 +208,29 @@
 // Input: "hello", "world"
 // Output: false
 
+function anagramCheck(sen1, sen2) {
+    if (sen1.length !== sen2.length) return false
+    let remaining = sen2
+    for (let i = 0; i < sen1.length; i++) {
+        let found = false
+        let newRemaining = ""
+        for (let j = 0; j < remaining.length; j++) {
+            if (!found && remaining[j] === sen1[i]) {
+                found = true
+            } else {
+                newRemaining += remaining[j]
+            }
+        }
+        if (!found) return false
+        remaining = newRemaining
+    }
+    return true
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+console.log(anagramCheck("listen", "silent"))
+console.log(anagramCheck("hello", "world"))
+console.log(anagramCheck("hi", "haedara"))
+console.log(anagramCheck("abb", "aab"))
 
 
 // 10. Chunk an Array
@@ -245,7 +240,20 @@
 // Input: [1, 2, 3, 4, 5, 6, 7], 3
 // Output: [[1, 2, 3], [4, 5, 6], [7]]
 
+function chunkArray(array = [], size) {
+    let result = [];
+    for (let i = 0; i < array.length; i += size) {
+        let chunk = [];
+        for (let j = i; j < i + size && j < array.length; j++) {
+            chunk[chunk.length] = array[j];
+        }
+        result[result.length] = chunk;
+    }
+    return result;
+}
 
+console.log(chunkArray([1, 2, 3, 4, 5, 6, 7, 8], 3))
+console.log(chunkArray([1, 2], 3))
 
 
 
