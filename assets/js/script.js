@@ -54,10 +54,10 @@ function maxNumber(arr = []) {
             max = arr[i]
         }
     }
-    console.log(max)
+    return max;
 }
 
-maxNumber([1, 5, 3, 9, 2])
+console.log(maxNumber([1, 5, 3, 9, 2]))
 
 
 // 4. Factorial Calculation
@@ -90,7 +90,7 @@ console.log(Factorial(5))
 
 function primeCheck(num) {
     if (num <= 1) return false
-    for (let i = 2; i < num - 2; i++) {
+    for (let i = 2; i < num ; i++) {
         if (num % i === 0) return false
     }
     return true
@@ -101,6 +101,8 @@ console.log(primeCheck(10))
 console.log(primeCheck(-1))
 console.log(primeCheck(2))
 console.log(primeCheck(9))
+console.log(primeCheck(4))
+
 
 
 
@@ -130,7 +132,7 @@ function uniqueArr(arr = []) {
         let element = arr[i]
         let exist = false
         for (let j = 0; j < uniArray.length; j++) {
-            if (uniArray[j] == element) {
+            if (uniArray[j] === element) {
                 exist = true
                 break;
             }
@@ -242,6 +244,7 @@ console.log(anagramCheck("abb", "aab"))
 
 function chunkArray(array = [], size) {
     let result = [];
+    if (size <= 0) return [];
     for (let i = 0; i < array.length; i += size) {
         let chunk = [];
         for (let j = i; j < i + size && j < array.length; j++) {
@@ -256,22 +259,6 @@ console.log(chunkArray([1, 2, 3, 4, 5, 6, 7, 8], 3))
 console.log(chunkArray([1, 2], 3))
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 // 11. Find a Pair of Numbers that Sum to a Target Value
 // Problem: Write a function that takes an array of numbers and a target number, and returns the first pair of numbers from the array that sum up to the target.
 
@@ -279,23 +266,20 @@ console.log(chunkArray([1, 2], 3))
 // Input: [10, 5, 2, 7, 8, 3], 10
 // Output: [2, 8]
 
+function findPairWithSum(arr = [], target) {
+    for (let i = 0; i < arr.length; i++) {
+        for (let j = i + 1; j < arr.length; j++) {
+            if (arr[i] + arr[j] === target) {
+                return [arr[i], arr[j]]
+            }
+        }
+    }
+    return []
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+console.log(findPairWithSum([10, 5, 2, 7, 8, 3], 10))
+console.log(findPairWithSum([10, 5, 2, 7, 8, 3], 11))
+console.log(findPairWithSum([10, 5, 2, 7, 8, 3], 15))
 
 
 // 12. Rotate an Array to the Left
@@ -305,23 +289,19 @@ console.log(chunkArray([1, 2], 3))
 // Input: [1, 2, 3, 4, 5], 2
 // Output: [3, 4, 5, 1, 2]
 
+function rotateArrayLeft(arr = [], n) {
+    let rotated = []
+    if (n < 0) return undefined
+    for (let i = 0; i < arr.length; i++) {
+        rotated[i] = arr[(i + n) % arr.length]
+    }
+    return rotated
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+console.log(rotateArrayLeft([1, 2, 3, 4, 5], 2))
+console.log(rotateArrayLeft([1, 2, 3, 4, 5], 7))
+console.log(rotateArrayLeft([1, 2, 3, 4, 5], 0))
+console.log(rotateArrayLeft([], 3))
 
 
 // 13. Find the Intersection of Two Arrays
@@ -331,24 +311,22 @@ console.log(chunkArray([1, 2], 3))
 // Input: [1, 2, 3, 4], [3, 4, 5, 6]
 // Output: [3, 4]
 
+function intersection(arr1 = [], arr2 = []) {
+    let result = []
+    for (let i = 0; i < arr1.length; i++) {
+        for (let j = 0; j < arr2.length; j++) {
+            if (arr1[i] === arr2[j]) {
+                result[result.length] = arr1[i]
+                break;
+            }
+        }
+    }
+    return result
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+console.log(intersection([1, 2, 3, 4, 5], [3, 4, 5, 6]))
+console.log(intersection([1, 2, 3, 4, 5], [6]))
+console.log(intersection([1, 2, 3, 4, 5], [1, 2, 3, 4, 5]))
 
 // 14. Count Character Frequency in a String
 // Problem: Write a function that takes a string and returns an object representing a frequency map, where each key is a character and its value is the number of times it appears.
@@ -358,22 +336,16 @@ console.log(chunkArray([1, 2], 3))
 // Output: { h: 1, e: 1, l: 2, o: 1 }
 
 
+function charFrequency(string) {
+    let frequencyMap = {}
+    for (let i = 0; i < string.length; i++) {
+        let char = string[i]
+        frequencyMap[char] = (frequencyMap[char] || 0) + 1
+    }
+    return frequencyMap
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+console.log(charFrequency("haedaradeeb"))
 
 
 // 15. Flatten a Nested Array
@@ -384,21 +356,23 @@ console.log(chunkArray([1, 2], 3))
 // Output: [1, 2, 3, 4, 5, 6]
 
 
+function flattenArray(arr = []) {
+    let result = []
+    for (let i = 0; i < arr.length; i++) {
+        if (arr[i] instanceof Array) {
+            let flat = flattenArray(arr[i])
+            for (let j = 0; j < flat.length; j++) {
+                result[result.length] = flat[j]
+            }
+        } else {
+            result[result.length] = arr[i]
+        }
+    }
+    return result
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+console.log(flattenArray([1, [2, 3], [4, [5, 6]]]))
+console.log(flattenArray([1, [2, 3], [4, [5, 6]], 7, 8, [9, 10]]))
 
 
 
@@ -410,20 +384,18 @@ console.log(chunkArray([1, 2], 3))
 // Output: "jumped"
 
 
+function longestWord(sentence) {
+    let words = sentence.split(" ")
+    let longest = words[0]
+    for (let i = 1; i < words.length; i++) {
+        if (words[i].length > longest.length) {
+            longest = words[i]
+        }
+    }
+    return longest
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
+console.log(longestWord("The quick brown fox jumped over jumpeo the lazy dog"))
 
 
 
@@ -437,23 +409,26 @@ console.log(chunkArray([1, 2], 3))
 // Input: ['a', 'b', 'c', 'a', 'b', 'a']
 // Output: 'a'
 
+function mostFrequent(arr = []) {
+    let mostFrequentElement = 0
+    let maxCount = 0
+    for (let i = 0; i < arr.length; i++) {
+        let count = 0
+        for (let j = 0; j < arr.length; j++) {
+            if (arr[i] === arr[j]) {
+                count++
+            }
+        }
+        if (count > maxCount) {
+            maxCount = count
+            mostFrequentElement = arr[i]
+        }
+    }
+    return mostFrequentElement
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+console.log(mostFrequent([1, 2, 3, 2, 2, 4, 5, 2]))
+console.log(mostFrequent(['a', 'b', 'c', 'a', 'b', 'a']))
 
 
 // 18. Sort an Array of Objects by a Property
@@ -464,23 +439,20 @@ console.log(chunkArray([1, 2], 3))
 // Output: [{ name: "Bob", age: 25 }, { name: "Alice", age: 30 }, { name: "Charlie", age: 35 }]
 // Solution: (Using Bubble Sort algorithm)
 
+function sortByAge(arr = []) {
+    for (let i = 0; i < arr.length; i++) {
+        for (let j = 0; j < arr.length - 1 - i; j++) {
+            if (arr[j].age > arr[j + 1].age) {
+                let temp = arr[j]
+                arr[j] = arr[j + 1]
+                arr[j + 1] = temp
+            }
+        }
+    }
+    return arr
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+console.log(sortByAge([{ name: "Alice", age: 30 }, { name: "Bob", age: 25 }, { name: "Charlie", age: 35 }]))
 
 
 // 19. Find the First Non-Repeating Character
@@ -493,21 +465,25 @@ console.log(chunkArray([1, 2], 3))
 // Output: null (or a suitable message)
 
 
+function firstNonRepeatingChar(string) {
+    for (let i = 0; i < string.length; i++) {
+        let count = 0
+        for (let j = 0; j < string.length; j++) {
+            if (string[i] === string[j]) {
+                count++
+            }
+        }
+        if (count === 1) {
+            return string[i]
+        }
+    }
+    return null
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+console.log(firstNonRepeatingChar("swiss"))
+console.log(firstNonRepeatingChar("aabbcc"))
+console.log(firstNonRepeatingChar("hswiss"))
+console.log(firstNonRepeatingChar(""))
 
 
 // 20. Symmetric Difference of Two Arrays
@@ -517,3 +493,35 @@ console.log(chunkArray([1, 2], 3))
 // Input: [1, 2, 3], [3, 4, 5]
 // Output: [1, 2, 4, 5]
 
+function symmetricDifference(arr1 = [], arr2 = []) {
+    let result = []
+    for (let i = 0; i < arr1.length; i++) {
+        let found = false
+        for (let j = 0; j < arr2.length; j++) {
+            if (arr1[i] === arr2[j]) {
+                found = true
+                break;
+            }
+        }
+        if (!found) {
+            result[result.length] = arr1[i]
+        }
+    }
+        for (let i = 0; i < arr2.length; i++) {
+        let found = false
+        for (let j = 0; j < arr1.length; j++) {
+            if (arr2[i] === arr1[j]) {
+                found = true
+                break;
+            }
+        }
+        if (!found) {
+            result[result.length] = arr2[i]
+        }
+    }
+    return result
+}
+
+console.log(symmetricDifference([1, 2, 3, 4, 5], [3, 4, 5, 6]))
+console.log(symmetricDifference([1, 2, 3, 4, 5], [6]))
+console.log(symmetricDifference([1, 2, 3, 4, 5], [1, 2, 3, 4, 5]))
